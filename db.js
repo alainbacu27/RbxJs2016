@@ -4336,7 +4336,8 @@ const convert2TF = async (img) => {
 let nsfwImageModel = null;
 
 setTimeout(async () => {
-    nsfwImageModel = await nsfw.load(`http://localhost:${siteConfig.shared.httpPort}/recognition/images/model/`, {
+    const modelPort = process.env.PORT || siteConfig.shared.httpPort;
+    nsfwImageModel = await nsfw.load(`http://127.0.0.1:${modelPort}/recognition/images/model/`, {
         size: 299
     });
 }, 1000);
