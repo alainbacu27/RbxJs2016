@@ -759,7 +759,7 @@ MongoClient.connect(mongourl, async function (err, db) {
             });
         } else {
             if (await dbo.collection("config").countDocuments() == 0) {
-                dbo.collection("config").Insertone({
+                dbo.collection("config").insertOne({
                     assets: 0,
                     maintenance: false,
                     maintenance_finishtime: 0,
@@ -1518,7 +1518,7 @@ async function dequeueRender() {
                     returnPromise(null);
                     return;
                 }
-                if (result.renderQueue == 0) {
+                if (!result || !Array.isArray(result.renderQueue) || result.renderQueue.length === 0) {
                     db.close();
                     returnPromise(null);
                     return;
