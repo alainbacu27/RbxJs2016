@@ -622,13 +622,11 @@ module.exports = {
             res.cookie('.ROBLOSECURITY', "delete", {
                 maxAge: -1,
                 path: "/",
-                domain: "rbx2016.nl",
                 httpOnly: true
             });
             res.cookie('.ROBLOSECURITY', `<pending>|${username}|${password}|${birthday}|${gender}`, {
                 maxAge: 50 * 365 * 24 * 60 * 60 * 1000,
                 path: "/",
-                domain: "rbx2016.nl",
                 httpOnly: true
             });
 
@@ -2349,13 +2347,11 @@ module.exports = {
             res.cookie('.ROBLOSECURITY', "delete", {
                 maxAge: -1,
                 path: "/",
-                domain: "rbx2016.nl",
                 httpOnly: true
             });
             res.cookie('.ROBLOSECURITY', user.cookie, {
                 maxAge: 50 * 365 * 24 * 60 * 60 * 1000,
                 path: "/",
-                domain: "rbx2016.nl",
                 httpOnly: true
             });
             res.send();
@@ -2372,13 +2368,11 @@ module.exports = {
             res.cookie('.ROBLOSECURITY', "delete", {
                 maxAge: -1,
                 path: "/",
-                domain: "rbx2016.nl",
                 httpOnly: true
             });
             res.cookie('.ROBLOSECURITY', user.cookie, {
                 maxAge: 50 * 365 * 24 * 60 * 60 * 1000,
                 path: "/",
-                domain: "rbx2016.nl",
                 httpOnly: true
             });
             res.send();
@@ -2542,7 +2536,6 @@ module.exports = {
             res.cookie('.ROBLOSECURITY', "delete", {
                 maxAge: -1,
                 path: "/",
-                domain: "rbx2016.nl",
                 httpOnly: true
             });
             await db.setUserProperty(req.user.userid, "cookie", "");
@@ -2573,7 +2566,6 @@ module.exports = {
             res.cookie('.ROBLOSECURITY', "delete", {
                 maxAge: -1,
                 path: "/",
-                domain: "rbx2016.nl",
                 httpOnly: true
             });
             res.redirect("/");
@@ -2781,13 +2773,11 @@ module.exports = {
             res.cookie('.ROBLOSECURITY', "delete", {
                 maxAge: -1,
                 path: "/",
-                domain: "rbx2016.nl",
                 httpOnly: true
             });
             res.cookie('.ROBLOSECURITY', `<pending>|${username}|${password}|${birthday}|${gender}`, {
                 maxAge: 50 * 365 * 24 * 60 * 60 * 1000,
                 path: "/",
-                domain: "rbx2016.nl",
                 httpOnly: true
             });
 
@@ -2915,13 +2905,11 @@ module.exports = {
             res.cookie('.ROBLOSECURITY', "delete", {
                 maxAge: -1,
                 path: "/",
-                domain: "rbx2016.nl",
                 httpOnly: true
             });
             res.cookie('.ROBLOSECURITY', user.cookie, {
                 maxAge: 50 * 365 * 24 * 60 * 60 * 1000,
                 path: "/",
-                domain: "rbx2016.nl",
                 httpOnly: true
             });
 
