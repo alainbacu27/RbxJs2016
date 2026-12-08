@@ -170,11 +170,15 @@ app.use(express.urlencoded({
 module.exports = {
     app: app,
     start: function (ip, httpPort, httpsEnabled, httpsPort) {
+        // Render terminates HTTPS at its proxy and provides the HTTP port through PORT.
+        const isRender = Boolean(process.env.PORT);
+        const listenPort = isRender ? Number(process.env.PORT) : httpPort;
         const server = http.createServer(app);
-        server.listen(httpPort, ip);
-        console.log("listening to http on port " + httpPort);
+        server.listen(listenPort, ip);
+        console.log("listening to http on port " + listenPort);
 
-        if (httpsEnabled) {
+        // Do not start a second HTTPS listener on Render; its proxy handles HTTPS.
+        if (httpsEnabled && !isRender) {
             const server2 = https.createServer({
                 key: fs.readFileSync(`${__dirname}/certs/domain.key`, 'utf8'),
                 cert: fs.readFileSync(`${__dirname}/certs/domain.crt`, 'utf8'),
