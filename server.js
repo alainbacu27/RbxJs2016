@@ -382,8 +382,15 @@ for (let i = 0; i < files.length; i++) {
 }
 
 try {
-    template.app.use(subdomain("www", mainRouter));
-    template.app.use(subdomain("web", mainRouter));
+    // Render provides one service hostname rather than the legacy www/web subdomains.
+    // Mount the main website routes at the root on Render; keep subdomain routing
+    // unchanged for traditional multi-subdomain deployments.
+    if (process.env.PORT) {
+        template.app.use(mainRouter);
+    } else {
+        template.app.use(subdomain("www", mainRouter));
+        template.app.use(subdomain("web", mainRouter));
+    }
 } catch (e) { // Don't let errors crash the server
     console.error(e);
 }
