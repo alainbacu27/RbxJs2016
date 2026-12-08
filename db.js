@@ -546,17 +546,15 @@ async function getDiskSpace() {
     });
 }
 
-let mongourl = `mongodb://${siteConfig.backend.database.ip}:${siteConfig.backend.database.port}/`;
-if (siteConfig.PRIVATE.DATABASE_PASSWORD != "") {
+let mongourl = process.env.MONGODB_URI || `mongodb://${siteConfig.backend.database.ip}:${siteConfig.backend.database.port}/`;
+if (!process.env.MONGODB_URI && siteConfig.PRIVATE.DATABASE_PASSWORD != "") {
     mongourl = `mongodb://admin:${siteConfig.PRIVATE.DATABASE_PASSWORD}@${siteConfig.backend.database.ip}:${siteConfig.backend.database.port}/`;
 }
 const sleep = (milliseconds) => {
     return new Promise(resolve => setTimeout(resolve, milliseconds))
 }
 
-new MongoClient(mongourl, {
-    tls: false
-}).connect(function (err, db) {
+new MongoClient(mongourl).connect(function (err, db) {
     if (err) throw err;
     db.close();
 });
