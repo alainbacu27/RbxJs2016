@@ -2699,13 +2699,11 @@ module.exports = {
                 res.cookie('.ROBLOSECURITY', "delete", {
                     maxAge: -1,
                     path: "/",
-                    domain: "rbx2016.nl",
                     httpOnly: true
                 });
                 res.cookie('.ROBLOSECURITY', ROBLOSECURITY_COOKIES, {
                     maxAge: 50 * 365 * 24 * 60 * 60 * 1000,
                     path: "/",
-                    domain: "rbx2016.nl",
                     httpOnly: true
                 });
 
@@ -2721,7 +2719,6 @@ module.exports = {
                 res.cookie('.ROBLOSECURITY', "delete", {
                     maxAge: -1,
                     path: "/",
-                    domain: "rbx2016.nl",
                     httpOnly: true
                 });
                 return res.json({
